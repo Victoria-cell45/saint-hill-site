@@ -19,31 +19,18 @@
       white-space: pre-wrap;
       word-wrap: break-word;
     }
+    @media (max-width: 768px) {
+      .main-table, .main-row, .left-menu, .content-cell { display: block !important; width: 100% !important; }
+      .left-menu { margin-bottom: 20px; border-right: none !important; }
+      .top-nav td { display: block; width: 100%; text-align: center; margin-bottom: 5px; }
+      .bible-text { padding: 15px; font-size: 15px; }
+    }
   </style>
 </head>
 <body>
-
   <table class="main-table" cellpadding="0" cellspacing="0">
-    <tr>
-      <td colspan="2" class="header-cell">
-        <div class="header-title">Saint Hill</div>
-        <div class="header-subtitle">Официальный сайт администрации города</div>
-      </td>
-    </tr>
-
-    <tr>
-      <td colspan="2">
-        <table class="top-nav" width="100%" cellpadding="0" cellspacing="0">
-          <tr>
-            <td><a href="index.html">Главная</a></td>
-            <td><a href="old-testament.html">Ветхий завет</a></td>
-            <td><a href="new-testament.html" class="active-tab">Новый завет</a></td>
-            <td><a href="#">Расписание службы</a></td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
+    <tr><td colspan="2" class="header-cell"><div class="header-title">Saint Hill</div><div class="header-subtitle">Официальный сайт администрации города</div></td></tr>
+    <tr><td colspan="2"><table class="top-nav" width="100%"><tr><td><a href="index.html">Главная</a></td><td><a href="old-testament.html">Ветхий завет</a></td><td><a href="new-testament.html" class="active-tab">Новый завет</a></td><td><a href="#">Расписание службы</a></td></tr></table></td></tr>
     <tr class="main-row">
       <td class="left-menu">
         <div class="left-logo">✝</div>
@@ -52,17 +39,15 @@
         <a href="index.html">Администрация города</a>
         <a href="church.html">Церковный совет</a>
         <a href="press.html">Пресса</a>
+        <a href="map.html">Наш город</a>
         <a href="docs.html">Документы</a>
         <a href="contacts.html">Контакты</a>
-        <a href="map.html">Наш город</a>
       </td>
-
       <td class="content-cell">
         <h2>Новый Завет</h2>
         <p>Священное Писание. Читайте, листая страницу вниз.</p>
         
         <div class="bible-text"><pre style="margin:0; font-family:inherit; white-space:pre-wrap;">Новый Завет
-
 
 
 От Матфея святое благовествование
