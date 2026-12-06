@@ -6,72 +6,21 @@
   <title>Saint Hill - Наш город</title>
   <link rel="stylesheet" href="style.css">
   <style>
-   
-    .map-preview {
-      width: 100%;
-      max-width: 600px; 
-      border: 2px solid #1a237e;
-      cursor: pointer;
-      transition: transform 0.2s;
-      display: block;
-      margin: 20px 0;
-    }
-    .map-preview:hover {
-      transform: scale(1.02);
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    }
-
+    .map-preview { width: 100%; max-width: 600px; border: 2px solid #1a237e; cursor: pointer; transition: transform 0.2s; display: block; margin: 20px 0; }
+    .map-preview:hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+    .citizens-list { font-size: 16px; line-height: 2; margin-top: 20px; margin-bottom: 30px; padding-left: 20px; color: #1a237e; font-weight: bold; }
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); z-index: 2000; justify-content: center; align-items: center; }
+    #map-container { width: 90%; height: 90%; background-color: #fff; border: 2px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
+    .close-btn { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 2001; text-shadow: 2px 2px 5px black; }
+    .close-btn:hover { color: #ccc; }
     
-    .citizens-list {
-      font-size: 16px;
-      line-height: 2;
-      margin-top: 20px;
-      margin-bottom: 30px;
-      padding-left: 20px;
-      color: #1a237e;
-      font-weight: bold;
-    }
-
-   
-    .modal-overlay {
-      display: none; 
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.9);
-      z-index: 2000;
-      justify-content: center;
-      align-items: center;
-    }
-
-  
-    #map-container {
-      width: 90%;
-      height: 90%;
-      background-color: #fff;
-      border: 2px solid #fff;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-    }
-
-   
-    .close-btn {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      color: white;
-      font-size: 40px;
-      font-weight: bold;
-      cursor: pointer;
-      z-index: 2001;
-      text-shadow: 2px 2px 5px black;
-    }
-    .close-btn:hover {
-      color: #ccc;
+    @media (max-width: 768px) {
+      .main-table, .main-row, .left-menu, .content-cell { display: block !important; width: 100% !important; }
+      .left-menu { margin-bottom: 20px; border-right: none !important; }
+      .top-nav td { display: block; width: 100%; text-align: center; margin-bottom: 5px; }
+      #map-container { height: 60% !important; width: 95% !important; }
     }
   </style>
- 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
 </head>
 <body>
@@ -93,69 +42,42 @@
       <td class="content-cell">
         <h2>Наш город</h2>
         <p>Нажмите на карту ниже, чтобы открыть её в полном размере, приблизить и рассмотреть все детали.</p>
-        
-       
         <img src="map-small.jpg" alt="Карта Saint Hill" class="map-preview" onclick="openMapModal()">
-
-        
         <h3 style="color: #1a237e; margin-top: 30px;">Список горожан:</h3>
         <ol class="citizens-list">
-          <li>1. ...</li>
-          <li>2. ...</li>
+          <li>...</li>
+          <li>...</li>
         </ol>
-
         <br>
         <a href="index.html" class="old-button">← На главную</a>
       </td>
     </tr>
     <tr><td colspan="2" class="footer-cell">&copy; Saint Hill | <a href="#">Политика конфиденциальности</a></td></tr>
   </table>
-  
   <div class="cookie-bar" id="cookieBar">Мы используем файлы cookie... <button class="old-button" onclick="document.getElementById('cookieBar').style.display='none'">OK</button></div>
-
   <div class="modal-overlay" id="mapModal">
     <span class="close-btn" onclick="closeMapModal()">&times;</span>
     <div id="map-container"></div>
   </div>
-
   <script>
     var viewer = null;
-
-    
     function openMapModal() {
       var modal = document.getElementById("mapModal");
       modal.style.display = "flex";
-
       if (!viewer) {
         viewer = OpenSeadragon({
           id: "map-container",
           prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
-          tileSources: {
-            type: 'image',
-            url: 'map.jpg' 
+          tileSources: { type: 'image', url: 'map.jpg' },
           showNavigationControl: true,
           visibilityRatio: 1.0,
           minZoomImageRatio: 1.0,
           maxZoomPixelRatio: 4.0
         });
-      } else {
-      
-        viewer.viewport.goHome(); 
-      }
+      } else { viewer.viewport.goHome(); }
     }
-
-  
-    function closeMapModal() {
-      var modal = document.getElementById("mapModal");
-      modal.style.display = "none"; 
-    }
-
-  
-    document.getElementById("mapModal").addEventListener("click", function(e) {
-      if (e.target === this) {
-        closeMapModal();
-      }
-    });
+    function closeMapModal() { document.getElementById("mapModal").style.display = "none"; }
+    document.getElementById("mapModal").addEventListener("click", function(e) { if (e.target === this) { closeMapModal(); } });
   </script>
 </body>
 </html>
