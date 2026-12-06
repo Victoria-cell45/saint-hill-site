@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saint Hill - Карта города</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Стили для карты */
+    #map-container {
+      width: 100%;
+      height: 600px; /* Высота карты, можешь поменять */
+      border: 2px solid #1a237e;
+      margin-top: 20px;
+      background-color: #e0e0e0;
+    }
+  </style>
+  <!-- Подключаем библиотеку для карты -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
+</head>
+<body>
+  <table class="main-table" cellpadding="0" cellspacing="0">
+    <tr><td colspan="2" class="header-cell"><div class="header-title">Saint Hill</div><div class="header-subtitle">Официальный сайт администрации города</div></td></tr>
+    <tr><td colspan="2"><table class="top-nav" width="100%"><tr><td><a href="index.html">Главная</a></td><td><a href="old-testament.html">Ветхий завет</a></td><td><a href="new-testament.html">Новый завет</a></td><td><a href="#">Расписание службы</a></td></tr></table></td></tr>
+    <tr class="main-row">
+      <td class="left-menu">
+        <div class="left-logo">✝</div>
+        <div class="menu-title">Разделы</div>
+        <a href="about.html">О нас</a>
+        <a href="index.html">Администрация</a>
+        <a href="church.html">Церковный совет</a>
+        <a href="press.html">Пресса</a>
+        <a href="map.html" class="active-menu">Наш город</a>
+        <a href="docs.html">Документы</a>
+        <a href="contacts.html">Контакты</a>
+      </td>
+      <td class="content-cell">
+        <h2>Наш город</h2>
+        <p>Наш замечательный городок с высоты Божьего Взора</p>
+        
+        <!-- Тут будет карта -->
+        <div id="map-container"></div>
+        <script>
+          var viewer = OpenSeadragon({
+            id: "map-container",
+            prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
+            tileSources: {
+              type: 'image',
+              url: 'map.jpg'
+            },
+            showNavigationControl: true,
+            visibilityRatio: 1.0,
+            minZoomImageRatio: 1.0,
+            maxZoomPixelRatio: 4.0
+          });
+        </script>
+
+        <br>
+        <a href="index.html" class="old-button">← На главную</a>
+      </td>
+    </tr>
+    <tr><td colspan="2" class="footer-cell">&copy; Saint Hill | <a href="#">Политика конфиденциальности</a></td></tr>
+  </table>
+  <div class="cookie-bar" id="cookieBar">Мы используем файлы cookie... <button class="old-button" onclick="document.getElementById('cookieBar').style.display='none'">OK</button></div>
+</body>
+</html>
