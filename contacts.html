@@ -6,10 +6,37 @@
   <title>Saint Hill - Контакты</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .tg-button { display: block; width: 100%; max-width: 500px; margin: 20px auto; padding: 15px 20px; background-color: #0088cc; color: white; text-align: center; text-decoration: none; font-size: 18px; font-weight: bold; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: 0.3s; }
-    .tg-button:hover { background-color: #006699; transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.3); }
-    .tg-button.bot { background: #28a745; }
-    .tg-button.bot:hover { background: #218838; }
+    /* Стили для кнопок в эстетике 90-х */
+    .tg-button { 
+      display: block; 
+      width: 100%; 
+      max-width: 400px; 
+      margin: 15px auto; 
+      padding: 10px 15px; 
+      background-color: #dcdcdc; /* Светло-серый фон как у старых кнопок */
+      color: #000; 
+      text-align: center; 
+      text-decoration: none; 
+      font-size: 16px; 
+      font-family: "Times New Roman", Times, serif; /* Классический шрифт */
+      font-weight: bold; 
+      border-top: 2px solid #fff;
+      border-left: 2px solid #fff;
+      border-right: 2px solid #555;
+      border-bottom: 2px solid #555;
+    }
+    
+    .tg-button:hover { 
+      background-color: #d0d0d0; 
+    }
+    
+    .tg-button:active {
+      border-top: 2px solid #555;
+      border-left: 2px solid #555;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+    }
+
     @media (max-width: 768px) {
       .main-table, .main-row, .left-menu, .content-cell { display: block !important; width: 100% !important; }
       .left-menu { margin-bottom: 20px; border-right: none !important; }
@@ -38,9 +65,9 @@
         <p style="text-align: center; font-size: 16px;">По всем вопросам обращайтесь в наши официальные каналы связи.</p>
         <br>
         
-        <!-- Твои яркие кнопки -->
-        <a href="https://t.me/SAINT_HILL_RP" target="_blank" class="tg-button">📢 Наш Телеграм-канал</a>
-        <a href="https://t.me/RequiemOfSaintHillBot" target="_blank" class="tg-button bot">📝 Бот для подачи анкет</a>
+        <!-- Кнопки в стиле 90-х -->
+        <a href="https://t.me/SAINT_HILL_RP" target="_blank" class="tg-button">Наш Телеграм-канал</a>
+        <a href="https://t.me/RequiemOfSaintHillBot" target="_blank" class="tg-button">Бот для подачи анкет</a>
         
         <br><br>
         <div style="text-align: center;">
