@@ -6,11 +6,12 @@
   <title>Saint Hill - Администрация</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .hero-image { width: 100%; max-height: 400px; object-fit: cover; border: 3px solid #1a237e; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
     @media (max-width: 768px) {
       .main-table, .main-row, .left-menu, .content-cell { display: block !important; width: 100% !important; }
       .left-menu { margin-bottom: 20px; border-right: none !important; }
       .top-nav td { display: block; width: 100%; text-align: center; margin-bottom: 5px; }
+      .article-card { display: flex; flex-direction: column; }
+      .article-card-img { width: 100%; height: 200px; }
     }
   </style>
 </head>
@@ -22,8 +23,8 @@
       <td class="left-menu">
         <div class="left-logo">✝</div>
         <div class="menu-title">Разделы</div>
-        <a href="index.html" class="active-menu">Администрация города</a>
         <a href="about.html">О нас</a>
+        <a href="index.html" class="active-menu">Администрация</a>
         <a href="church.html">Церковный совет</a>
         <a href="press.html">Пресса</a>
         <a href="map.html">Наш город</a>
@@ -32,16 +33,47 @@
       </td>
       <td class="content-cell">
         <h2>Добро пожаловать в Saint Hill</h2>
-        <img src="hero.jpg" alt="Город Saint Hill" class="hero-image">
-        <div style="font-size: 16px; line-height: 1.8; color: #333;">
-          <p><strong>Saint Hill</strong> — это небольшой, но гордый город, утопающий в зелени и хранящий вековые традиции. Наша община живет по законам веры, чести и взаимопомощи.</p>
-          <p>Мы — уютная ролевая игра (РП), где каждый может найти себе дело по душе: стать мэром, святым отцом, волонтером или просто добропорядочным горожанином. События на нашем проекте не основаны на реальных событиях, мы ничего не пропагандируем, а просто создаем уютную атмосферу для творчества.</p>
-          <p>Присоединяйтесь к нам, чтобы вместе строить лучшее будущее для Saint Hill!</p>
+        <p>Последние новости и официальные обращения.</p>
+        <div style="margin-top: 30px;">
+          <div class="article-card">
+            <div class="article-card-img">ФОТО 1</div>
+            <div class="article-card-content">
+              <h3>Мэр города</h3>
+              <p>Нажмите «Развернуть», чтобы прочитать полный текст обращения мэра к жителям.</p>
+              <div id="text1" class="full-text"><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p></div>
+              <button class="old-button" onclick="toggleText('text1', this)">Развернуть</button>
+            </div>
+          </div>
+          <div class="article-card">
+            <div class="article-card-img">ФОТО 2</div>
+            <div class="article-card-content">
+              <h3>Зам мэра</h3>
+              <p>Нажмите «Развернуть», чтобы прочитать полный текст обращения заместителя мэра.</p>
+              <div id="text2" class="full-text"><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p></div>
+              <button class="old-button" onclick="toggleText('text2', this)">Развернуть</button>
+            </div>
+          </div>
+          <div class="article-card">
+            <div class="article-card-img">ФОТО 3</div>
+            <div class="article-card-content">
+              <h3>Святой отец</h3>
+              <p>Нажмите «Развернуть», чтобы прочитать полный текст духовного обращения.</p>
+              <div id="text3" class="full-text"><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p><p>*крутой текст внутри*</p></div>
+              <button class="old-button" onclick="toggleText('text3', this)">Развернуть</button>
+            </div>
+          </div>
         </div>
       </td>
     </tr>
     <tr><td colspan="2" class="footer-cell">&copy; Saint Hill | <a href="#">Политика конфиденциальности</a></td></tr>
   </table>
-  <div class="cookie-bar" id="cookieBar">Мы используем файлы cookie... <button class="old-button" onclick="document.getElementById('cookieBar').style.display='none'">OK</button></div>
+  <div class="cookie-bar" id="cookieBar">Мы используем файлы cookie, а также сервис веб-аналитики «Святой Дух». Нажимая ОК, вы соглашаетесь с обработкой данных. <button class="old-button" onclick="document.getElementById('cookieBar').style.display='none'">OK</button></div>
+  <script>
+    function toggleText(id, btn) {
+      const textBlock = document.getElementById(id);
+      if (textBlock.classList.contains('open')) { textBlock.classList.remove('open'); btn.textContent = 'Развернуть'; } 
+      else { textBlock.classList.add('open'); btn.textContent = 'Свернуть'; }
+    }
+  </script>
 </body>
 </html>
