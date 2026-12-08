@@ -6,13 +6,21 @@
   <title>Saint Hill - Наш город</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .map-preview { width: 100%; max-width: 600px; border: 2px solid #1a237e; cursor: pointer; transition: transform 0.2s; display: block; margin: 20px 0; }
-    .map-preview:hover { transform: scale(1.02); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-    .citizens-list { font-size: 16px; line-height: 2; margin-top: 20px; margin-bottom: 30px; padding-left: 20px; color: #1a237e; font-weight: bold; }
+    .header-cell { background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%); color: white; text-align: center; padding: 40px 20px; border-bottom: 4px solid #ffd54f; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    .header-title { font-size: 36px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 10px; }
+    .header-subtitle { font-size: 16px; color: #e0e0e0; font-style: italic; }
+    .page-title { text-align: center; font-size: 28px; color: #1a237e; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+    
+    .map-preview { width: 100%; max-width: 600px; border: 3px solid #1a237e; cursor: pointer; transition: transform 0.2s; display: block; margin: 0 auto 30px auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .map-preview:hover { transform: scale(1.02); }
+    
+    .building-text-block { border-left: 4px solid #1a237e; background-color: #f9f9f9; margin-bottom: 20px; padding: 15px 20px; border-radius: 0 8px 8px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .building-text-block h3 { color: #1a237e; margin-top: 0; margin-bottom: 10px; }
+    .building-text-block p { margin: 0; line-height: 1.6; color: #333; }
+
     .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); z-index: 2000; justify-content: center; align-items: center; }
     #map-container { width: 90%; height: 90%; background-color: #fff; border: 2px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
     .close-btn { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 2001; text-shadow: 2px 2px 5px black; }
-    .close-btn:hover { color: #ccc; }
     
     @media (max-width: 768px) {
       .main-table, .main-row, .left-menu, .content-cell { display: block !important; width: 100% !important; }
@@ -31,8 +39,8 @@
       <td class="left-menu">
         <div class="left-logo">✝</div>
         <div class="menu-title">Разделы</div>
+        <a href="index.html">Главная</a>
         <a href="about.html">О нас</a>
-        <a href="index.html">Администрация города</a>
         <a href="church.html">Церковный совет</a>
         <a href="press.html">Пресса</a>
         <a href="map.html" class="active-menu">Наш город</a>
@@ -40,21 +48,40 @@
         <a href="contacts.html">Контакты</a>
       </td>
       <td class="content-cell">
-        <h2>Наш город</h2>
-        <p>Нажмите на карту ниже, чтобы открыть её в полном размере, приблизить и рассмотреть все детали.</p>
+        <div class="page-title">Добро пожаловать в наш город</div>
+        
         <img src="map-small.jpg" alt="Карта Saint Hill" class="map-preview" onclick="openMapModal()">
+        <p style="text-align: center; color: #555; font-style: italic;">Нажмите на карту, чтобы открыть её в полном размере и рассмотреть все детали.</p>
+
+        <h2 style="color: #1a237e; margin-top: 40px; border-bottom: 2px solid #1a237e; padding-bottom: 5px;">Достопримечательности</h2>
+
+        <!-- Текст вместо картинок -->
+        <div class="building-text-block">
+          <h3>Мэрия города</h3>
+          <p>Сердце нашего города. Здесь решаются все важные вопросы, принимаются законы и проводятся собрания. Мэр всегда готов выслушать жителей.</p>
+        </div>
+
+        <div class="building-text-block">
+          <h3>Церковь</h3>
+          <p>Духовное сердце Saint Hill. Здесь проходят службы, исповеди и важные праздники. Святой отец всегда открыт для прихожан.</p>
+        </div>
+
+        <div class="building-text-block">
+          <h3>Местный бар</h3>
+          <p>Место, где жители собираются после тяжелого дня, чтобы обсудить новости, выпить и просто хорошо провести время.</p>
+        </div>
+
         <h3 style="color: #1a237e; margin-top: 30px;">Список горожан:</h3>
-        <ol class="citizens-list">
+        <ol style="font-size: 16px; line-height: 2; font-weight: bold; color: #0d47a1;">
           <li>...</li>
           <li>...</li>
         </ol>
-        <br>
-        <a href="index.html" class="old-button">← На главную</a>
       </td>
     </tr>
     <tr><td colspan="2" class="footer-cell">&copy; Saint Hill | <a href="#">Политика конфиденциальности</a></td></tr>
   </table>
   <div class="cookie-bar" id="cookieBar">Мы используем файлы cookie... <button class="old-button" onclick="document.getElementById('cookieBar').style.display='none'">OK</button></div>
+  
   <div class="modal-overlay" id="mapModal">
     <span class="close-btn" onclick="closeMapModal()">&times;</span>
     <div id="map-container"></div>
@@ -65,15 +92,7 @@
       var modal = document.getElementById("mapModal");
       modal.style.display = "flex";
       if (!viewer) {
-        viewer = OpenSeadragon({
-          id: "map-container",
-          prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
-          tileSources: { type: 'image', url: 'map.jpg' },
-          showNavigationControl: true,
-          visibilityRatio: 1.0,
-          minZoomImageRatio: 1.0,
-          maxZoomPixelRatio: 4.0
-        });
+        viewer = OpenSeadragon({ id: "map-container", prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/", tileSources: { type: 'image', url: 'map.jpg' }, showNavigationControl: true, visibilityRatio: 1.0, minZoomImageRatio: 1.0, maxZoomPixelRatio: 4.0 });
       } else { viewer.viewport.goHome(); }
     }
     function closeMapModal() { document.getElementById("mapModal").style.display = "none"; }
